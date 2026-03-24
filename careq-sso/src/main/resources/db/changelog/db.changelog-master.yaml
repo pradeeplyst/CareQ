@@ -1,0 +1,62 @@
+databaseChangeLog:
+  # -------------------------------
+  # ChangeSet 001: Initial Schema
+  # -------------------------------
+  - changeSet:
+      id: 001_initial_schema
+      author: durairaj
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping initial schema creation as tables already exist in 'app' schema."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.tables 
+              WHERE table_name = 'organization' AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/001_initial_schema.sql
+            splitStatements: false
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 002: Seed Notification Templates
+  # -------------------------------
+  - changeSet:
+      id: 002_seed_notification_templates
+      author: durairaj
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping notification template seeding as records already exist."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: "SELECT COUNT(*) FROM app.notification_type"
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/002_seed_notification_templates.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 003: Add User Schema (Alignment with Design)
+  # -------------------------------
+  - changeSet:
+      id: 003_add_user_schema
+      author: antigravity
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/003_add_user_schema.sql
+            splitStatements: true
+            stripComments: true
+  # -------------------------------
+  # ChangeSet 004: Add Account Deletion Template
+  # -------------------------------
+  - changeSet:
+      id: 004_add_account_deletion_template
+      author: antigravity
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/004_add_account_deletion_template.sql
+            splitStatements: true
+            stripComments: true

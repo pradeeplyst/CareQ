@@ -1,0 +1,202 @@
+databaseChangeLog:
+  # -------------------------------
+  # ChangeSet 001: Create Meeting Tables
+  # -------------------------------
+  - changeSet:
+      id: 001_create_meeting_tables
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping table creation as tables already exist."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.tables 
+              WHERE table_name = 't_meeting_metadata' AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/001_create_meeting_tables.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 002: Update Participant User ID
+  # -------------------------------
+  - changeSet:
+      id: 002_update_participant_user_id
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping column rename as user_id does not exist or is already renamed."
+        - sqlCheck:
+            expectedResult: "1"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.columns 
+              WHERE table_name = 't_meeting_participants' 
+              AND column_name = 'user_id' 
+              AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/002_update_participant_user_id.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 003: Add Transcript Exhausted Column
+  # -------------------------------
+  - changeSet:
+      id: 003_add_transcript_exhausted
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping as transcript_check_exhausted column already exists."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.columns 
+              WHERE table_name = 't_meeting_metadata' 
+              AND column_name = 'transcript_check_exhausted' 
+              AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/003_add_transcript_exhausted.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 004: Add Chart Review Status
+  # -------------------------------
+  - changeSet:
+      id: 004_add_chart_review_status
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping as chart_review_status column already exists."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.columns 
+              WHERE table_name = 't_meeting_metadata' 
+              AND column_name = 'chart_review_status' 
+              AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/004_add_chart_review_status.sql
+            splitStatements: true
+            stripComments: true
+  # -------------------------------
+  # ChangeSet 005: Add Participant User Role
+  # -------------------------------
+  - changeSet:
+      id: 005_add_participant_role
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping as user_role column already exists."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.columns 
+              WHERE table_name = 't_meeting_participants' 
+              AND column_name = 'user_role' 
+              AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/005_add_participant_role.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 006: Add Doctor and Nurse Emails
+  # -------------------------------
+  - changeSet:
+      id: 006_add_doctor_nurse_emails
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping as doctor_email column already exists."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.columns 
+              WHERE table_name = 't_meeting_metadata' 
+              AND column_name = 'doctor_email' 
+              AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/006_add_doctor_nurse_emails.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 007: Add Meeting Summary
+  # -------------------------------
+  - changeSet:
+      id: 007_add_meeting_summary
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping as meeting_summary column already exists."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.columns 
+              WHERE table_name = 't_meeting_metadata' 
+              AND column_name = 'meeting_summary' 
+              AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/007_add_meeting_summary.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 008: Create Scheduling Tables
+  # -------------------------------
+  - changeSet:
+      id: 008_create_scheduling_tables
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping table creation as tables already exist."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.tables 
+              WHERE table_name = 't_slots' AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/008_create_scheduling_tables.sql
+            splitStatements: true
+            stripComments: true
+
+  # -------------------------------
+  # ChangeSet 009: Add Slot Status Columns
+  # -------------------------------
+  - changeSet:
+      id: 009_add_slot_status_columns
+      author: Lokesh Baskar
+      preConditions:
+        - onFail: CONTINUE
+        - onFailMessage: "Skipping as nurse_status column already exists."
+        - sqlCheck:
+            expectedResult: "0"
+            sql: >
+              SELECT CASE WHEN COUNT(*) > 0 THEN 1 ELSE 0 END
+              FROM information_schema.columns 
+              WHERE table_name = 't_slots' 
+              AND column_name = 'nurse_status' 
+              AND table_schema = 'app'
+      changes:
+        - sqlFile:
+            path: db/changelog/incremental-changes/009_add_slot_status_columns.sql
+            splitStatements: true
+            stripComments: true

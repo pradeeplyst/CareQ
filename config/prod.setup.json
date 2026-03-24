@@ -1,0 +1,130 @@
+{
+    "environment": "prod",
+    "realmConfig": {
+        "realm": "careq-realm",
+        "enabled": true,
+        "displayName": "CareQ Production Realm",
+        "displayNameHtml": "<b>CareQ</b>",
+        "registrationAllowed": false,
+        "registrationEmailAsUsername": true,
+        "rememberMe": true,
+        "verifyEmail": true,
+        "loginWithEmailAllowed": true,
+        "duplicateEmailsAllowed": false,
+        "resetPasswordAllowed": true,
+        "editUsernameAllowed": false,
+        "bruteForceProtected": true,
+        "permanentLockout": false,
+        "maxFailureWaitSeconds": 900,
+        "minimumQuickLoginWaitSeconds": 60,
+        "waitIncrementSeconds": 60,
+        "quickLoginCheckMilliSeconds": 1000,
+        "maxDeltaTimeSeconds": 43200,
+        "failureFactor": 3,
+        "accessTokenLifespan": 900,
+        "ssoSessionIdleTimeout": 1800,
+        "ssoSessionMaxLifespan": 36000,
+        "offlineSessionIdleTimeout": 2592000,
+        "accessCodeLifespan": 60,
+        "accessCodeLifespanUserAction": 300,
+        "accessCodeLifespanLogin": 1800,
+        "passwordPolicy": "length(10) and upperCase(1) and lowerCase(1) and digits(1) and specialChars(1) and hashAlgorithm(pbkdf2-sha256)",
+        "userProfile": {
+            "attributes": [
+                {
+                    "name": "phone_number",
+                    "displayName": "Phone Number",
+                    "permissions": {
+                        "view": [
+                            "admin",
+                            "user"
+                        ],
+                        "edit": [
+                            "admin",
+                            "user"
+                        ]
+                    },
+                    "validations": {
+                        "pattern": {
+                            "pattern": "^[+]?[0-9]{1,15}$",
+                            "error_message": "Invalid phone number format. Please use +[country_code][number]."
+                        }
+                    },
+                    "annotations": {
+                        "inputType": "tel"
+                    }
+                }
+
+            ]
+        }
+    },
+    "clients": [
+        {
+            "clientId": "careq-alberta",
+            "secret": "${KEYCLOAK_CLIENT_SECRET}",
+            "enabled": true,
+            "publicClient": false,
+            "serviceAccountsEnabled": true,
+            "directAccessGrantsEnabled": true,
+            "redirectUris": [
+                "https://careq.example.com/*",
+                "https://api.careq.example.com/*"
+            ],
+            "webOrigins": [
+                "https://careq.example.com",
+                "https://api.careq.example.com"
+            ],
+            "standardFlowEnabled": true,
+            "implicitFlowEnabled": false,
+            "authorizationServicesEnabled": false,
+            "fullScopeAllowed": true,
+            "protocol": "openid-connect",
+            "attributes": {
+                "access.token.lifespan": "900",
+                "client.session.idle.timeout": "1800",
+                "client.session.max.lifespan": "36000"
+            }
+        }
+    ],
+    "roles": {
+        "realm": [
+            "PATIENT",
+            "DOCTOR",
+            "CLINICAL_STAFF",
+            "ADMIN"
+        ],
+        "client": {
+            "careq-alberta": [
+                "user",
+                "admin"
+            ]
+        },
+        "serviceAccountRoles": {
+            "realm-management": [
+                "manage-users",
+                "view-users",
+                "realm-admin"
+            ]
+        }
+    },
+    "users": [
+        {
+            "username": "admin@careq.com",
+            "email": "admin@careq.com",
+            "firstName": "Production Admin",
+            "lastName": "User",
+            "enabled": true,
+            "emailVerified": true,
+            "password": "${PROD_ADMIN_PASSWORD}",
+            "temporary": false,
+            "realmRoles": [
+                "ADMIN"
+            ],
+            "attributes": {
+                "phone_number": [
+                    "+11234567890"
+                ]
+            }
+        }
+    ]
+}
